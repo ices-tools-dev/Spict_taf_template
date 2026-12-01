@@ -1,5 +1,5 @@
 ## Stage: SPiCT input assembly
-## Before: data/catches.csv, data/index.csv (clean files - see catches.R, index.R)
+## Before: data/catches.csv, data/index.csv (clean files - see data_obs.R)
 ## After:  data/spict_input.rds
 ##
 ## Builds the full SPiCT input list ready for fit.spict(): time series,

@@ -11,7 +11,7 @@ stock, you need to:**
  
 1. Replace the files in `bootstrap/initial/data/` with your own data
    (see that folder's `README.md` for the expected format).
-2. Update `data_catches.R` and `data_index.R` if your raw files have
+2. Update `data_obs.R` if your raw files have
    different column names or structure.
 3. Review and change the stock-specific settings in `data_spict_input.R`
    (priors, `stdevfacC` ramp, fixed `logn`) and `model.R` (management
@@ -26,8 +26,7 @@ stock, you need to:**
 .
 ├── utilities.R          spictRisk() - shared helper, sourced by output.R
 ├── data.R                 Wrapper script -> data/catches.csv, data/index.csv, data/spict_input.rds
-├── data_catches.R         -> data/catches.csv
-├── data_index.R           -> data/index.csv
+├── data_obs.R             -> data/catches.csv, data/index.csv
 ├── data_spict_input.R     -> data/spict_input.rds (ready for fit.spict())
 ├── model.R               Reads data/spict_input.rds -> model/fit.rds, model/management.rds
 ├── output.R              -> output/*.csv (parameters, reference points, status, advice)
@@ -37,7 +36,7 @@ stock, you need to:**
     └── initial/data/          Drop your raw files here (see its README.md)
 ```
  
-`data.R`  calls `source()` on `data_catches.R`, `data_index.R`, and `data_spict_input.R` in order. All data
+`data.R` calls `source()` on `data_obs.R` and `data_spict_input.R` in order. All data
 processing - including assembling the SPiCT input list (`timeC`/`timeI`,
 priors, `stdevfacC`/`stdevfacI`, the fixed Schaefer `logn`) - lives in those
 three scripts. `model.R` only reads `data/spict_input.rds` and

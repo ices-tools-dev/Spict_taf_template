@@ -1,7 +1,8 @@
-% Local data sources for the SPiCT assessment.
-% source = {file} tells taf.bootstrap()/TAF::taf.boot() to copy the raw
+% Local data and configuration sources for the SPiCT assessment.
+% source = {file} tells taf.bootstrap()/TAF::taf.boot() to copy the
 % file from bootstrap/initial/data/<key> to bootstrap/data/<key>.
-% Each key below is the exact raw filename - see bootstrap/initial/data/README.md.
+% Each key below is the exact input filename.
+% See bootstrap/initial/data/README.md for further details.
 
 @Misc{GoldenRedfish_landings_for_SPiCT.txt,
   title  = {Golden redfish (S. norvegicus) total annual landings for SPiCT, ICES areas 1-2},
@@ -13,6 +14,13 @@
 @Misc{reg-assessment-survey-indices-1991.rds,
   title  = {Golden redfish bottom-trawl survey biomass indices (list of 4 size-based indices), 1991-},
   author = {AFWG},
+  year   = {2026},
+  source = {file},
+}
+
+@Misc{spict_config.R,
+  title  = {Golden redfish SPiCT model configuration based on the 2026 benchmark (WKBWNG)},
+  author = {WKBWNG},
   year   = {2026},
   source = {file},
 }

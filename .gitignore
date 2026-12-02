@@ -1,11 +1,15 @@
-# TAF-generated directories - recreated by running data.R/model.R/output.R/report.R
-# (and by TAF::taf.bootstrap() for bootstrap/data/)
+# TAF-generated directories
+# Recreated by running the bootstrap and assessment scripts
 /data/
 /model/
 /output/
 /report/
 /bootstrap/data/
 
+# R session and RStudio files
 .Rhistory
 .RData
 .Rproj.user/
+
+# macOS metadata
+.DS_Store

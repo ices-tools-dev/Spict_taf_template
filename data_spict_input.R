@@ -1,17 +1,34 @@
-## Stage: SPiCT input assembly
-## Before: data/catches.csv, data/index.csv (clean files - see data_obs.R)
+## Stage: SPiCT observation input assembly
+##
+## Before: data/catches.csv, data/index.csv,
+##         bootstrap/data/spict_config.R
 ## After:  data/spict_input.rds
 ##
-## Builds the full SPiCT input list ready for fit.spict(): time series,
-## fixed Schaefer shape, priors, and catch/index uncertainty scaling agreed
-## at the 2026 benchmark (WKBWNG). model.R just reads this file and fits.
+## Builds the observation input list for SPiCT, including catch
+## and abundance index time series, observation timing, and
+## uncertainty scaling.
+##
+## Stock-specific configuration is provided in spict_config.R.
 
 library(icesTAF)
-library(spict)
 library(dplyr)
+
+
+## Read stock-specific configuration
+## -----------------------------------------------------------------
+
+source(file.path(boot.dir(), "data", "spict_config.R"))
+
+
+## Read observed data
+## -----------------------------------------------------------------
 
 catches <- read.taf("data/catches.csv")
 index   <- read.taf("data/index.csv")
+
+
+## Construct SPiCT observation input
+## -----------------------------------------------------------------
 
 inp <- list(
   timeC = catches$year,
@@ -20,31 +37,25 @@ inp <- list(
   obsI  = index$index
 )
 
-## Shape parameter n fixed at Schaefer (log(2)), as agreed at WKBWNG 2026
-inp$phases$logn <- -1
-inp$ini$logn <- log(2)
 
-inp <- check.inp(inp, verbose = TRUE)
+## Catch and index uncertainty scaling
+## -----------------------------------------------------------------
 
-## Priors accepted at the 2026 benchmark (WKBWNG) ----------------------------
-priors <- list(
-  logbkfrac = c(log(0.9), 0.5, 1),
-  logr      = c(log(0.064), 0.5, 1),
-  logsdb    = c(log(0.05), 0.2, 1),
-  logalpha  = c(0, 0, 0), # deactivated: index-to-biomass deviation coupling
-  logbeta   = c(0, 0, 0)  # deactivated: catch-to-F deviation coupling
-)
-for (nm in names(priors)) inp$priors[[nm]] <- priors[[nm]]
+## Stock-specific uncertainty parameters are defined in
+## spict_config.R.
+##
+## Catch uncertainty is interpolated between the historical
+## and recent periods and rescaled to average 1.
 
-## Catch and index uncertainty scaling ---------------------------------------
-## stdevfacC ramps linearly from 3x (pre-1987) down to 1x (post-2022),
-## reflecting reduced confidence in the historical catch series, then is
-## rescaled to average 1 (required by SPiCT).
-stdevfacC <- data.frame(year = min(catches$year):max(catches$year)) |>
+stdevfacC <- data.frame(
+  year = min(catches$year):max(catches$year)
+) |>
   mutate(
     uncertainty = case_when(
-      year < 1987 ~ 3,
-      year > 2022 ~ 1,
+      year < catch_uncertainty$historical_year ~
+        catch_uncertainty$historical_sd,
+      year > catch_uncertainty$recent_year ~
+        catch_uncertainty$recent_sd,
       .default = NA_real_
     ),
     uncertainty = zoo::na.approx(uncertainty),
@@ -54,5 +65,9 @@ stdevfacC <- data.frame(year = min(catches$year):max(catches$year)) |>
 
 inp$stdevfacC <- stdevfacC
 inp$stdevfacI <- index$stdevI
+
+
+## Save SPiCT observation input
+## -----------------------------------------------------------------
 
 saveRDS(inp, "data/spict_input.rds")

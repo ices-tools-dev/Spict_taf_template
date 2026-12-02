@@ -75,3 +75,20 @@ spictRisk <- function(rep, bmsyfrac, years = NULL) {
   }
   df
 }
+
+## Calculate annual catches from SPiCT model predictions
+## Used to disaggregate catches over multiannual management periods.
+
+getAnnualCatch <- function(rep) {
+
+  b <- get.par("logB", rep, exp = TRUE)[, 2]
+  f <- get.par("logF", rep, exp = TRUE)[, 2]
+
+  data.frame(
+    spict:::annual(
+      rep$inp$time,
+      b * f * rep$inp$dteuler,
+      sum
+    )
+  )
+}

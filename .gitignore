@@ -4,7 +4,7 @@
 /model/
 /output/
 /report/
-/bootstrap/data/
+/boot/data/
 
 # R session and RStudio files
 .Rhistory

@@ -96,8 +96,8 @@ write.taf(advice, dir = "output")
 ## 2.1 Settings: review all metadata before official submission.
 stock_category <- 2
 contact_person <- "assessor@example.org" # Replace with assessor email
-sag_purpose <- "Unofficial"
-model_type <- "B" # Confirm against SAG model type codes
+sag_purpose <- "Unofficial" # Replace with Advice when ready
+model_type <- "B" 
 model_name <- "SPiCT"
 
 ## 0 = beginning, 0.5 = middle, 1 = end of reporting year.

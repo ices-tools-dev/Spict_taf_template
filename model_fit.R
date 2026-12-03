@@ -10,7 +10,7 @@
 ## Model and diagnostic settings are defined in model_settings.R.
 
 library(icesTAF)
-library(spict)
+taf.library(spict)
 
 
 ## Read configured SPiCT input

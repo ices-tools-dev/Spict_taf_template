@@ -51,13 +51,14 @@ Rerun `taf.bootstrap()` after changing the files in `boot/initial/data/`. Indivi
 │                              -> report/*.png (assessment and management plots)
 │
 └── boot/
-    ├── DATA.bib               Input data and configuration metadata
+    ├── DATA.bib
+    ├── SOFTWARE.bib
     └── initial/
         └── data/
-            ├── README.md      Input data description
-            ├── spict_config.R Stock-specific model configuration
-            ├── *.txt          Raw catch data
-            └── *.rds          Raw abundance index data
+            ├── GoldenRedfish_landings_for_SPiCT.txt
+            ├── reg-assessment-survey-indices-1991.rds
+            ├── spict_config.R
+            └── README.md
 ```
 
 `data.R` sources `data_obs.R` and `data_spict_input.R`.

@@ -10,7 +10,7 @@
 
 
 library(icesTAF)
-library(spict)
+taf.library(spict)
 
 
 ## Read fitted model and catch data

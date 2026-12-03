@@ -11,7 +11,7 @@
 ## advice requirements.
 
 library(icesTAF)
-library(spict)
+taf.library(spict)
 library(dplyr)
 
 source("utilities.R")

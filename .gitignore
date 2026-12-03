@@ -1,3 +1,4 @@
+
 # TAF-generated directories
 # Recreated by running the bootstrap and assessment scripts
 /data/
@@ -5,6 +6,8 @@
 /output/
 /report/
 /boot/data/
+/boot/library/
+/boot/software/
 
 # R session and RStudio files
 .Rhistory

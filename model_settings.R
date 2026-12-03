@@ -4,7 +4,7 @@
 ## After:  model/input.rds
 
 library(icesTAF)
-library(spict)
+taf.library(spict)
 
 
 ## Load model configuration and observation data

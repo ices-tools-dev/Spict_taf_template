@@ -4,7 +4,7 @@
 ## Presentation only: do not modify numerical assessment outputs.
 
 library(icesTAF)
-library(spict)
+taf.library(spict)
 library(icesAdvice)
 library(dplyr)
 
